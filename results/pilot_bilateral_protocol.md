@@ -1,0 +1,20 @@
+# İki taraflı pilot protokolü
+
+## Sabit örneklem ve motor
+
+100 takas, eşleşmeler, A/B/C FEN’leri, önceki Perft, kök kalite ve depth 22 değerlendirmeleri mevcut pilot CSV’sinden alınır. Kaynak SHA-256 değeri `c3aa023c3bf29f67439de15b7e5ae39e63e0963afaf48a095f823cd0732ff822`. Örneklem SHA-256 değeri `3b46ecbd7e12d97af61b70ad91edc6719c899f30a0ccc70126099e9c9673851b`. Ön koşu için pilotta tohum 42 ile turnuva başına iki seçilmiş sıra denetimi takası kullanılır. Kimlikler 3, 10, 24, 27, 36, 45, 46, 48, 57 ve 89. Süre tahmini, güncel on takasın arama sayısı ile tam pilotun arama sayısı oranından elde edilir.
+
+Stockfish 19 yürütülebilir dosya SHA-256 değeri `a8ccf064cfd6007607106df20459708566e4d94f6e9c1afbcfcdb50f8edc82b6`. Depth 22 temel skorları ve depth 12 kök analizleri aynen kullanılır. Yeni rakip konumları depth 12, Threads=1, Hash=512 MB ile analiz edilir. Bağımsız aramalar `Clear Hash` ve `ucinewgame` ile başlar. Birden çok bağımsız motor işlemi kullanılabilir. Her işlemin iş parçacığı ve hash ayarı aynıdır. Bir hamle yasal olarak uygulandıktan sonra rakip pozisyonu tam FEN olarak değerlendirilir. Hamle geçmişi mevcut FEN protokolündeki gibi motora aktarılmaz. Kapsam, hedef derinlik ve kesin skorlar mevcut MultiPV yordamıyla doğrulanır. Ön koşudaki 3 ve 89 numaraları senaryo ve kök hamlesi sırası ters çevrilerek yeniden ölçülür. Farklı FEN’ler arasında sonuç paylaşılmaz. Kesinti sonrası aynı girdi ve motor parmak izine bağlı kontrol noktalarından devam edilir.
+
+## Ölçümler
+
+- M(d)=P(d)/P(d−1), P(0)=1. Katmanlar ayrı tutulur. Kök oyuncusu d=1 ve 3, rakip d=2 ve 4. Her değer renk, oyuncu ve taş veren tarafla eşlenir. Taş karşılaştırmaları için yasal genişlik asimetrisinin birincil çifti d=1 ve d=2’dir. d=3 ve d=4 ayrıca verilen daha ileri katman çiftidir.
+- B−A, C−A ve B−C farkları hesaplanır. B−C yüzdesinin paydası C’dir. Sıfır paydada yüzde eksik kalır ve mutlak fark korunur.
+- Kök kalite ölçümü doğrudan, rakip kalite ölçümü önceki kök hamlesine koşulludur. Bu iki ölçüm farklı örnekleme birimlerine dayanır. Birincil rakip toplulaştırması bütün yasal kök hamlelerine eşit ağırlık verir. Diğer iki küme, mevcut mat kuralı dâhil 50 CP ölçütünde kalan kök hamleleri ve mevcut kalite aramasının en iyi kök hamlesidir.
+- Terminal dallar yasal ve kaliteli hamle adedi ortalamasına sıfırla girer (yasal yanıt yoksa). Dal oranı yasal yanıt yoksa tanımsızdır. Ortalama oran, tanımlı dal oranlarının eşit ağırlıklı ortalamasıdır. Otomatik oyun sonu olup teorik yasal yanıtı bulunan konumlarda yasal yanıtlar ölçülür, oyun sonu ayrıca işaretlenir. Standart sapma tanımlayıcı ve popülasyon tabanlıdır, persentiller doğrusal enterpolasyonla hesaplanır.
+- Mat skorları önceki protokoldeki sıralamayla karşılaştırılır. En iyi skor matsa yalnızca aynı yönde ve aynı mesafedeki mat eşik içinde kalır. CP farkı ancak iki CP skoru varsa üretilir. Birincil kalite eşiği 50 CP, duyarlılık eşikleri 25 ve 100 CP. Rakip kalitesi yalnız ikinci katmanda ölçülür. Dördüncü katmanın ham hacmi P(3) toplamından tahmin edilir.
+- Asimetriler fil veren eksi at veren olarak yönlendirilir. D_legal ve D_quality yüzde değişim farkıdır, D_ratio oranların mutlak farklarının farkıdır. Sınıflar iki tarafın mutlak değişiminin işaretinden türetilir. Sıfır için mutlak tolerans 1e−12. C eksikliği korunur. C yanıtı doğrudan fil–at alışı olan altı takas ayrıca çıkarılarak C duyarlılığı hesaplanır.
+
+## Keşifsel analiz
+
+Motor CP değişimleri fil verenin perspektifindedir. Mat skorları işaretli olarak ayrıca saklanır ve CP korelasyonlarına girmez. Spearman için bağlı sıralarda ortalama sıralar ve geçerli çiftler kullanılır. Maç kümeleri `match_id` ile yeniden örneklenir. Yüzdelik %95 güven aralığı için 2.000 tekrar, tohum 42; katsayı tanımsızsa geçerli bootstrap sayısı ayrı verilir. Başlatanın verdiği taş türüyle gruplanan özetler ayrıdır. Maç sonuçları takas perspektifinde fil veren için mağlubiyet=0, beraberlik=0,5, galibiyet=1 koduyla incelenir. Sonuç oranlarında bir maçın toplam ağırlığı 1’dir. Kategori ve alt grup tablolarında bu kural ilgili hücre içinde uygulanır. Çıktılar keşifseldir. Tek motor hattıyla yapılan karşılaştırma betimseldir.

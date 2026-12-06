@@ -1,0 +1,21 @@
+# Gerçek maç devamı protokolü
+
+Bu protokol yeni ölçümlerden önce kaydedildi. Kaynak 14 yerel TWIC arşivi, önceki veri doğrulama tablosu, 842 tekil uygun maç ve sabit 100 takastır. Pilot örneklemi değiştirilmez. Tüm takaslarda mevcut ardışık iki yarım hamle yöntemi uygulanır. Oyunun evresi operasyonel olarak tam hamle 1–20, 21–40 ve 41+ ile gruplandırılır. Elo farkı rol sahibi eksi rakip olarak −100 ve altı, −99…−25, −24…24, 25…99, 100+ aralıklarına ayrılır. Geri alışın zorunluluğu ilk alıştan hemen sonraki yasal hamle sayısından belirlenir.
+
+## Maç sonuçları ve beraberlik
+
+Tam havuzda takas rolleri ham ve maç ağırlıklı olarak raporlanır. Maç ağırlıklı tabloda bir hücre içinde maç başına toplam ağırlık 1’dir. Duyarlılık, önceki kodun tohum 42 ile maç başına en fazla iki takas seçimini yeniden kullanır. Maç puanı galibiyet 1, beraberlik 0,5, mağlubiyet 0’dır. İki taraf arasındaki farklar takasların eşleştirilmiş maç puanı farkıdır. Pilot rol karşılaştırmasında depth 22 A değerlendirmesi ve Elo, renk, oyun evresi göz önünde tutulur. CP analizlerinden mat skorları çıkarılır.
+
+Birincil hipotez 842 maçta en az bir takas ile sıfır takas gruplarının beraberlik oranı farkıdır. İki taraflı Pearson ki-kare testi kullanılır. Beklenen hücrelerden biri 5’in altındaysa iki taraflı Fisher kesin testi uygulanır. Etkiler yüzde puan farkı, risk oranı ve odds oranıdır. Grup aralıkları Wilson, karşılaştırma aralıkları 2.000 tekrar, tohum 42 ile grup içi maç bootstrap’ıdır. Lojistik regresyonda beraberlik; takas varlığı, mutlak Elo farkı, ortalama Elo ve turnuva sabit etkilerine göre modellenir. Gerçek maç uzunluğu bu modele alınmaz. Landmark duyarlılığı, 20., 30. ve 40. tam hamlenin sonuna ulaşan maçlarda o anda geri alışı tamamlanmış takasları kullanır. Sınır 40, 60 ve 80 ply’dır. Bu kesitler kendi risk kümeleriyle sınırlıdır.
+
+## Gerçek devam ve motor
+
+Pilotun B konumu, TWIC ana hattı başlangıçtan yasal hamlelerle yürütülerek, takas ve geri alış dâhil yeniden kurulur. Kaydedilmiş B FEN’iyle eşleştirilir. İlk en fazla 20 ply ve 2, 5, 10 hamlelik ortak ufuklar kullanılır. Her iki oyuncu için aynı bitiş konumu B’den 4, 10 ve 20 ply sonrasıdır. Erken bitişlerde gözlenen hamlelerin özeti saklanır, pencere sonu skorları boş kalır. CP toplamı gözlenen sayısal kayıpları içerir, eksik ve mat kayıpları ayrıca sayılır. Başlangıç ve bitiş motor değerlendirmeleri beyaz ölçeğinden oyuncunun rengine çevrilir.
+
+Stockfish 19 aynı yürütülebilir SHA-256, Threads=1, Hash=512 MB, değerlendirme depth 22 ve tam MultiPV kalite depth 12 ile çalışır. Önceki protokol gibi her arama bağımsız, FEN tabanlıdır. Geçmişin tekrar bilgisi motora taşınmaz. PGN geçmişi terminal ve yasal devam denetiminde korunur. Yalnız tam FEN, motor, bütçe ve bağımsızlık protokolü eşleşen önceki ölçümler yeniden kullanılır. Önceden tohum 42 ile sabitlenen 3, 10, 24, 27, 36, 45, 46, 48, 57, 89 numaralı takaslar süre denemesidir. Kalan pilot, süre denemesinden sonra devam eder. Dal ve takas kayıtları kesinti sonrası yeniden kullanılabilir.
+
+Mat için mevcut eşit yön ve eşit mesafe kuralı korunur. CP kaybı yalnız iki sayısal skor varsa ölçülür. Tercih oranındaki tekdüze referans, aynı gözlenen konumlardaki kaliteli/yasal oranlarının ortalamasıdır. Bu yalnız matematiksel referanstır. Pencere bitimindeki CP değişimi, oynanan hamlelerin CP kaybı toplamından farklı bir büyüklüktür.
+
+## İlişki analizleri
+
+Maç kümeli bootstrap en az 2.000 tekrar ve tohum 42 kullanır. Rol ve hamle gruplarının oran tahmini, eşit maç ağırlığıyla hesaplanır. Ham örneklem ve geçerli alt örneklem ayrıca yazılır. Tercih ve seçenek ilişkileri özetlenirken tekrar eden gerçek hamleler aynı maç kümesinde kalır. Pilot ilişkileri keşifseldir. İşlevsel seçenek kazancı 50 CP iki taraflı B−A sayısına dayanır. Eşleştirilmiş oyuncu farklarında 10 hamle ufku temel alınır ve tam pencereler kullanılır. Kontrol değişkenleri A değerlendirmesi, Elo farkı, renk ve hamle numarasıdır. Sonuç ölçümü galibiyet, beraberlik ve mağlubiyeti ayıran 1/0,5/0 puanıdır. İlişki taramalarında katsayı, küme aralığı ve p değeri verilir. Birincil beraberlik testi dışında elde edilen ikincil p değerleri analiz ailesi içinde Holm ile düzeltilir. Alpha 0,05. Kümeler arası oyuncu ve turnuva bağımlılığı için ek hata yapısı kurulmaz. Sonuçlar nedensel değildir.

@@ -1,0 +1,31 @@
+pilot_id,match_id,event,scenario,fen,root_color,bishop_side,knight_side,legal_count,status
+5,75a72a9a65478aaabe60,88th Tata Steel Masters,A,r3kb1r/1p1n1pp1/p2Nbn1p/q7/5B2/2N5/PP3PPP/R2QKB1R b KQkq - 4 13,black,black,white,3,ok
+5,75a72a9a65478aaabe60,88th Tata Steel Masters,B,r3k2r/1p1n1pp1/p2Bbn1p/q7/8/2N5/PP3PPP/R2QKB1R b KQkq - 0 14,black,black,white,47,ok
+5,75a72a9a65478aaabe60,88th Tata Steel Masters,C,r4b1r/1p1nkpp1/p2Nbn1p/q7/2B2B2/2N5/PP3PPP/R2QK2R b KQ - 6 14,black,black,white,44,ok
+14,9ac70344a53f99bcfef0,ch-USA 2025,A,r3k2r/p2qppbp/3P2p1/8/8/2N5/PPP2PPP/R2QK2R b KQkq - 0 15,black,black,white,37,ok
+14,9ac70344a53f99bcfef0,ch-USA 2025,B,r3k2r/p2qpp1p/3P2p1/8/8/2P5/P1P2PPP/R2QK2R b KQkq - 0 16,black,black,white,31,ok
+14,9ac70344a53f99bcfef0,ch-USA 2025,C,r4rk1/p2qppbp/3P2p1/8/8/2N5/PPP2PPP/R2Q1RK1 b - - 2 16,black,black,white,38,ok
+16,1a14d7991013bb1edf8f,FIDE Grand Swiss 2025,A,3r2k1/1bR2ppp/p3p3/1p2P3/1n6/5NP1/PP2PPBP/6K1 b - - 0 21,black,black,white,32,ok
+16,1a14d7991013bb1edf8f,FIDE Grand Swiss 2025,B,3r2k1/2R2ppp/p3p3/1p2P3/1n6/5BP1/PP2PP1P/6K1 b - - 0 22,black,black,white,26,ok
+16,1a14d7991013bb1edf8f,FIDE Grand Swiss 2025,C,3r2k1/2R2ppp/p3p3/1p1bP1N1/1n6/6P1/PP2PPBP/6K1 b - - 2 22,black,black,white,28,ok
+20,28a7069303e71c3c36a0,88th Tata Steel Masters,A,r2qk2r/pp2bppp/2p5/2npP3/4bPP1/8/PPPNB2P/R1BQ1RK1 w kq - 1 12,white,black,white,27,ok
+20,28a7069303e71c3c36a0,88th Tata Steel Masters,B,r2qk2r/pp2bppp/2p5/3pP3/4nPP1/8/PPP1B2P/R1BQ1RK1 w kq - 0 13,white,black,white,29,ok
+20,28a7069303e71c3c36a0,88th Tata Steel Masters,C,r2qk2r/pp2bpp1/2p5/2npP2p/P3bPP1/8/1PPNB2P/R1BQ1RK1 w kq - 0 13,white,black,white,29,ok
+23,ee8b412415362026075d,FIDE Candidates 2026,A,8/6k1/1r1n2pp/p3Rp2/P1B4P/1P3PP1/8/6K1 b - - 0 36,black,white,black,21,ok
+23,ee8b412415362026075d,FIDE Candidates 2026,B,8/6k1/1r4pp/p3Rp2/P1P4P/5PP1/8/6K1 b - - 0 37,black,white,black,21,ok
+23,ee8b412415362026075d,FIDE Candidates 2026,C,8/6k1/1r1n2pp/R7/P1B2p1P/1P3PP1/8/6K1 b - - 0 37,black,white,black,22,ok
+37,55a605c62db533c9a968,8th Prague Masters 2026,A,1r1b1r1k/1p1q1ppn/p2p2b1/P1pPpN2/2P1P1Qp/7P/1P3PP1/R1B1RNK1 b - - 3 23,black,black,white,27,ok
+37,55a605c62db533c9a968,8th Prague Masters 2026,B,1r1b1r1k/1p1q1ppn/p2p4/P1pPpP2/2P3Qp/7P/1P3PP1/R1B1RNK1 b - - 0 24,black,black,white,28,ok
+37,55a605c62db533c9a968,8th Prague Masters 2026,C,1r1b1r1k/3q1ppn/pP1p2b1/2pPpN2/2P1P1Qp/7P/1P3PP1/R1B1RNK1 b - - 0 24,black,black,white,29,ok
+38,6bc358abaa659a845fcf,FIDE Candidates 2026,A,r1bq1rk1/pp1n1ppp/2p5/b2p4/2PPnB2/P1NB1N2/1PQ2PPP/R4K1R b - - 4 12,black,black,white,38,ok
+38,6bc358abaa659a845fcf,FIDE Candidates 2026,B,r1bq1rk1/pp1n1ppp/2p5/3p4/2PPnB2/P1PB1N2/2Q2PPP/R4K1R b - - 0 13,black,black,white,36,ok
+38,6bc358abaa659a845fcf,FIDE Candidates 2026,C,r1bq1rk1/pp3ppp/2p2n2/b2p4/2PPNB2/P2B1N2/1PQ2PPP/R4K1R b - - 0 13,black,black,white,35,ok
+42,b94760f82f7c7fd2de57,8th Prague Masters 2026,A,4k3/1R3ppp/3P1b2/3r4/4N3/3PK3/6PP/8 w - - 8 34,white,black,white,30,ok
+42,b94760f82f7c7fd2de57,8th Prague Masters 2026,B,4k3/1R3p1p/3P1p2/3r4/8/3PK3/6PP/8 w - - 0 35,white,black,white,24,ok
+42,b94760f82f7c7fd2de57,8th Prague Masters 2026,C,4k3/1R3pp1/3P1b2/3r3p/4N1P1/3PK3/7P/8 w - - 0 35,white,black,white,30,ok
+86,476012a80663cdde1072,FIDE Grand Swiss 2025,A,rn1q1rk1/pp3pp1/5n1p/3pNb2/1b1P3B/2NB4/PP3PPP/R2QK2R b KQ - 0 11,black,black,white,42,ok
+86,476012a80663cdde1072,FIDE Grand Swiss 2025,B,rn1q1rk1/pp3pp1/5n1p/3pNb2/3P3B/2PB4/P4PPP/R2QK2R b KQ - 0 12,black,black,white,36,ok
+86,476012a80663cdde1072,FIDE Grand Swiss 2025,C,rn1q1rk1/pp3pp1/5n1p/3pN3/1b1P3B/2NQ4/PP3PPP/R3K2R b KQ - 0 12,black,black,white,32,ok
+94,60b4771de16da6408722,ch-USA 2025,A,3k4/1b2b1q1/p2p4/1p1N2P1/5B2/PP1Q2P1/K1P5/8 w - - 7 50,white,black,white,33,ok
+94,60b4771de16da6408722,ch-USA 2025,B,3k4/1b2q3/p2p4/1p4P1/5B2/PP1Q2P1/K1P5/8 w - - 0 51,white,black,white,30,ok
+94,60b4771de16da6408722,ch-USA 2025,C,3k4/1b2bq2/p2p1N2/1p4P1/5B2/PP1Q2P1/K1P5/8 w - - 9 51,white,black,white,37,ok

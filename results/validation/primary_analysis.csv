@@ -1,0 +1,7 @@
+analysis,cohort,n,matches,predictor,response,controls,estimate,ci_low,ci_high,p,bootstrap_valid,status,dyadic_se,dyadic_ci_low,dyadic_ci_high,players,omitted_event
+primary,independent,732,466,gain_50,eval_change_10,,0.2099687946020935,-2.0785394220157767,2.1210407843992365,0.8459577021148943,20000,ok,1.0574573699296548,-1.8626095656464787,2.282547154850665,118,
+leave_one_tournament,independent,666,426,gain_50,eval_change_10,,0.10852995888426448,-2.301191817843581,2.088630277132064,,20000,ok,,,,,88th Tata Steel Masters
+leave_one_tournament,independent,706,447,gain_50,eval_change_10,,0.09089118878092636,-2.295503138613976,2.0771460059450306,,20000,ok,,,,,8th Prague Masters 2026
+leave_one_tournament,independent,703,445,gain_50,eval_change_10,,0.16908520847735006,-2.2050961304817074,2.12600633116313,,20000,ok,,,,,FIDE Candidates 2026
+leave_one_tournament,independent,160,104,gain_50,eval_change_10,,0.9055525453133979,-1.9134407048202144,4.4717526562840915,,20000,ok,,,,,FIDE Grand Swiss 2025
+leave_one_tournament,independent,693,442,gain_50,eval_change_10,,0.32379854783624323,-2.0515219238878815,2.323128815338117,,20000,ok,,,,,ch-USA 2025
