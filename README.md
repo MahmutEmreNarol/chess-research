@@ -48,9 +48,9 @@ bash reproduce.sh validation ./work/reproduction /path/to/stockfish 4
 
 [Arşiv ve zaman kontrolü kaynakları](results/data_sources.md) · [Protokol](results/validation/validation_protocol.md) · [Protokol parmak izleri](results/protocol_sha256.txt)
 
-## Lisans ve katkı
+## Yazar notu
 
-Proje kodu [MIT](LICENSE) lisanslıdır. Ham TWIC PGN arşivleri ve Stockfish dağıtımı bu depoda yer almaz. Üçüncü taraf kaynaklar kendi koşullarına tabidir. Araştırma tasarımı ve analiz kararları Mahmut Emre Narol'a aittir. Kod üretimi ve düzenlemesinde OpenAI Codex kullanıldı. Uygulama otomatik testler, Perft çapraz kontrolleri ve ayrı motor süreçlerindeki ters sıra koşularıyla denetlendi.
+Bu araştırmayı, fil–at takasının iki oyuncunun hamle seçeneklerini nasıl değiştirdiğini ölçmek için tasarladım ve yürüttüm. Örneklemi, ölçüm yöntemini ve karşılaştırmaları belirledim. Bulguları, maç sonuçlarıyla ilişkileri de dâhil olmak üzere, ölçümün sınırları içinde yorumladım. Analiz kodunu geliştirirken ve test ederken Codex’ten yararlandım.
 
 ## Örneklem
 
